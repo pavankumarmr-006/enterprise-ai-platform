@@ -1,0 +1,7 @@
+customer_id,name,age,city,salary,sale_id,product,amount
+1,John,25.0,Delhi,30000.0,201,Laptop,55000
+1,John,25.0,Delhi,30000.0,206,Tablet,20000
+2,Sarah,32.0,Mumbai,45000.0,202,Mobile,25000
+3,David,45.0,Bangalore,60000.0,203,Tablet,18000
+4,Emma,35.0,Chennai,35000.0,204,Laptop,60000
+5,Michael,38.0,Pune,40000.0,205,Mobile,30000

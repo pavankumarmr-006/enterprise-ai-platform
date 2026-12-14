@@ -1,0 +1,7 @@
+customer_id,name,age,city,salary
+1,John,25.0,Delhi,30000.0
+2,Sarah,32.0,Mumbai,45000.0
+3,David,45.0,Bangalore,60000.0
+4,Emma,,Chennai,35000.0
+5,Michael,38.0,Pune,
+5,Michael,38.0,Pune,

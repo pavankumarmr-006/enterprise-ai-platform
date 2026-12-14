@@ -1,0 +1,7 @@
+sale_id,customer_id,product,amount
+201,1,Laptop,55000
+202,2,Mobile,25000
+203,3,Tablet,18000
+204,4,Laptop,60000
+205,5,Mobile,30000
+206,1,Tablet,20000

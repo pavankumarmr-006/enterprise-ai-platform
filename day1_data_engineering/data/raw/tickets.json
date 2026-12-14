@@ -1,0 +1,32 @@
+[
+    {
+        "ticket_id":301,
+        "customer_id":1,
+        "issue":"Payment problem",
+        "priority":"High"
+    },
+    {
+        "ticket_id":302,
+        "customer_id":2,
+        "issue":"Delivery delay",
+        "priority":"Medium"
+    },
+    {
+        "ticket_id":303,
+        "customer_id":3,
+        "issue":"Product damaged",
+        "priority":"High"
+    },
+    {
+        "ticket_id":304,
+        "customer_id":4,
+        "issue":"Login problem",
+        "priority":"Low"
+    },
+    {
+        "ticket_id":305,
+        "customer_id":5,
+        "issue":"Refund request",
+        "priority":"Medium"
+    }
+]

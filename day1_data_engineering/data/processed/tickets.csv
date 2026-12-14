@@ -1,0 +1,6 @@
+ticket_id,customer_id,issue,priority
+301,1,Payment problem,High
+302,2,Delivery delay,Medium
+303,3,Product damaged,High
+304,4,Login problem,Low
+305,5,Refund request,Medium
