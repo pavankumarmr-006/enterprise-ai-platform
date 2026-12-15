@@ -1,0 +1,21 @@
+
+DAY 2 - MACHINE LEARNING EVALUATION REPORT
+
+Total Customers: 5
+
+CHURN CLASSIFICATION
+Training Accuracy: 100.00%
+
+REVENUE PREDICTION
+MAE: 0.00
+MSE: 0.00
+R2 Score: 1.00
+
+CUSTOMER SEGMENTATION
+Number of Segments: 2
+Silhouette Score: 0.338
+
+NOTE:
+All metrics are demonstration results based on only five
+customer records. They do not establish real-world model
+performance or predictive reliability.

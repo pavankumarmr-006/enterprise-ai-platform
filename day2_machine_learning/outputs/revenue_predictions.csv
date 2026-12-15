@@ -1,0 +1,6 @@
+customer_id,name,total_spend,predicted_spend
+1,John,75000,75000.0
+2,Sarah,25000,25000.0
+3,David,18000,18000.0
+4,Emma,60000,60000.0
+5,Michael,30000,30000.0

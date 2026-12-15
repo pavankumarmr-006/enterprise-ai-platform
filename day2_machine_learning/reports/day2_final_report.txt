@@ -1,0 +1,26 @@
+
+DAY 2 - MACHINE LEARNING PROJECT
+
+Tasks Completed:
+
+1. Data Loading and Preprocessing
+2. Customer Churn Classification Demonstration
+3. Revenue Prediction using Linear Regression
+4. Customer Segmentation using K-Means
+5. Model Evaluation
+6. Model and Report Saving
+
+Algorithms Used:
+- Random Forest Classifier
+- Linear Regression
+- K-Means Clustering
+
+Dataset:
+Day 1 processed customer and sales data.
+
+IMPORTANT:
+The project uses only five customer records.
+Churn labels are simulated.
+Results are for educational demonstration only.
+More real customer data and independent testing
+are required for reliable predictions.
