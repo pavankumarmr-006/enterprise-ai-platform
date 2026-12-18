@@ -1,0 +1,72 @@
+[
+    {
+        "api_user_id":1,
+        "name":"Leanne Graham",
+        "email":"Sincere@april.biz",
+        "api_city":"Gwenborough",
+        "api_company":"Romaguera-Crona"
+    },
+    {
+        "api_user_id":2,
+        "name":"Ervin Howell",
+        "email":"Shanna@melissa.tv",
+        "api_city":"Wisokyburgh",
+        "api_company":"Deckow-Crist"
+    },
+    {
+        "api_user_id":3,
+        "name":"Clementine Bauch",
+        "email":"Nathan@yesenia.net",
+        "api_city":"McKenziehaven",
+        "api_company":"Romaguera-Jacobson"
+    },
+    {
+        "api_user_id":4,
+        "name":"Patricia Lebsack",
+        "email":"Julianne.OConner@kory.org",
+        "api_city":"South Elvis",
+        "api_company":"Robel-Corkery"
+    },
+    {
+        "api_user_id":5,
+        "name":"Chelsey Dietrich",
+        "email":"Lucio_Hettinger@annie.ca",
+        "api_city":"Roscoeview",
+        "api_company":"Keebler LLC"
+    },
+    {
+        "api_user_id":6,
+        "name":"Mrs. Dennis Schulist",
+        "email":"Karley_Dach@jasper.info",
+        "api_city":"South Christy",
+        "api_company":"Considine-Lockman"
+    },
+    {
+        "api_user_id":7,
+        "name":"Kurtis Weissnat",
+        "email":"Telly.Hoeger@billy.biz",
+        "api_city":"Howemouth",
+        "api_company":"Johns Group"
+    },
+    {
+        "api_user_id":8,
+        "name":"Nicholas Runolfsdottir V",
+        "email":"Sherwood@rosamond.me",
+        "api_city":"Aliyaview",
+        "api_company":"Abernathy Group"
+    },
+    {
+        "api_user_id":9,
+        "name":"Glenna Reichert",
+        "email":"Chaim_McDermott@dana.io",
+        "api_city":"Bartholomebury",
+        "api_company":"Yost and Sons"
+    },
+    {
+        "api_user_id":10,
+        "name":"Clementina DuBuque",
+        "email":"Rey.Padberg@karina.biz",
+        "api_city":"Lebsackbury",
+        "api_company":"Hoeger LLC"
+    }
+]
