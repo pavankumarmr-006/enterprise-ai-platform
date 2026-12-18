@@ -9,21 +9,37 @@ API_HEADERS = {
 }
 
 
+# ------------------------------------------
+# 1. HOMEPAGE TEST
+# ------------------------------------------
+
 def test_homepage():
     response = client.get("/")
     assert response.status_code == 200
 
 
+# ------------------------------------------
+# 2. HEALTH CHECK TEST
+# ------------------------------------------
+
 def test_health_endpoint():
-    response = client.get("/health", headers=API_HEADERS)
+    response = client.get(
+        "/health",
+        headers=API_HEADERS
+    )
     assert response.status_code == 200
 
+
+# ------------------------------------------
+# 3. CUSTOMER ANALYTICS TEST
+# ------------------------------------------
 
 def test_customer_analytics():
     response = client.get(
         "/analytics/customers",
         headers=API_HEADERS
     )
+
     assert response.status_code == 200
 
     data = response.json()
@@ -31,6 +47,10 @@ def test_customer_analytics():
     assert data["total_customers"] == 100
     assert data["total_revenue"] > 0
 
+
+# ------------------------------------------
+# 4. CHURN PREDICTION TEST
+# ------------------------------------------
 
 def test_churn_prediction():
     response = client.post(
@@ -47,6 +67,10 @@ def test_churn_prediction():
     assert response.status_code == 200
 
 
+# ------------------------------------------
+# 5. REVENUE PREDICTION TEST
+# ------------------------------------------
+
 def test_revenue_prediction():
     response = client.post(
         "/predict/revenue",
@@ -62,6 +86,10 @@ def test_revenue_prediction():
     assert response.status_code == 200
 
 
+# ------------------------------------------
+# 6. TICKET CLASSIFICATION TEST
+# ------------------------------------------
+
 def test_ticket_classification():
     response = client.post(
         "/predict/ticket",
@@ -73,6 +101,10 @@ def test_ticket_classification():
 
     assert response.status_code == 200
 
+
+# ------------------------------------------
+# 7. RAG QUESTION TEST
+# ------------------------------------------
 
 def test_rag_question():
     response = client.post(
@@ -90,6 +122,10 @@ def test_rag_question():
     assert data is not None
 
 
+# ------------------------------------------
+# 8. DOCUMENT ANALYSIS TEST
+# ------------------------------------------
+
 def test_document_analysis():
     response = client.post(
         "/analyze/document",
@@ -102,13 +138,17 @@ def test_document_analysis():
     assert response.status_code == 200
 
 
+# ------------------------------------------
+# 9. AGENT SUBMISSION TEST
+# ------------------------------------------
 
 def test_agent_submit_for_approval():
     response = client.post(
         "/agent/run",
         headers=API_HEADERS,
         json={
-            "action": "draft_email"
+            "action": "draft_email",
+            "details": "Draft an email to the customer explaining that their support ticket has been received and our team will respond shortly."
         }
     )
 
@@ -117,6 +157,14 @@ def test_agent_submit_for_approval():
 
     assert response.status_code == 200
 
+    data = response.json()
+
+    assert "action_id" in data
+
+
+# ------------------------------------------
+# 10. INVALID AGENT REQUEST TEST
+# ------------------------------------------
 
 def test_agent_rejects_invalid_request():
     response = client.post(
@@ -128,12 +176,21 @@ def test_agent_rejects_invalid_request():
     assert response.status_code in [400, 422]
 
 
+# ------------------------------------------
+# 11. AGENT APPROVAL WORKFLOW TEST
+# ------------------------------------------
+
 def test_agent_approval_workflow():
-    # First, submit an action
+
+    # Submit an action for approval
+
     submit_response = client.post(
         "/agent/run",
         headers=API_HEADERS,
-        json={"action": "draft_email"}
+        json={
+            "action": "draft_email",
+            "details": "Draft an email to the customer about their support ticket."
+        }
     )
 
     assert submit_response.status_code == 200
@@ -141,22 +198,35 @@ def test_agent_approval_workflow():
     action_id = submit_response.json()["action_id"]
 
     # Approve the pending action
+
     approval_response = client.post(
         f"/agent/approve/{action_id}",
         headers=API_HEADERS,
-        json={"approved": True}
+        json={
+            "approved": True
+        }
     )
 
     assert approval_response.status_code == 200
+
     assert approval_response.json()["status"] == "approved"
 
 
+# ------------------------------------------
+# 12. AGENT REJECTION WORKFLOW TEST
+# ------------------------------------------
+
 def test_agent_rejection_workflow():
-    # First, submit an action
+
+    # Submit an action for approval
+
     submit_response = client.post(
         "/agent/run",
         headers=API_HEADERS,
-        json={"action": "draft_email"}
+        json={
+            "action": "draft_email",
+            "details": "Draft an email to the customer about their support ticket."
+        }
     )
 
     assert submit_response.status_code == 200
@@ -164,26 +234,42 @@ def test_agent_rejection_workflow():
     action_id = submit_response.json()["action_id"]
 
     # Reject the pending action
+
     rejection_response = client.post(
         f"/agent/approve/{action_id}",
         headers=API_HEADERS,
-        json={"approved": False}
+        json={
+            "approved": False
+        }
     )
 
     assert rejection_response.status_code == 200
+
     assert rejection_response.json()["status"] == "rejected"
 
 
+# ------------------------------------------
+# 13. API MISSING KEY SECURITY TEST
+# ------------------------------------------
+
 def test_api_rejects_missing_key():
-    response = client.get("/analytics/customers")
+    response = client.get(
+        "/analytics/customers"
+    )
 
     assert response.status_code == 401
 
 
+# ------------------------------------------
+# 14. API INVALID KEY SECURITY TEST
+# ------------------------------------------
+
 def test_api_rejects_invalid_key():
     response = client.get(
         "/analytics/customers",
-        headers={"x-api-key": "wrong-api-key"}
+        headers={
+            "x-api-key": "wrong-api-key"
+        }
     )
 
     assert response.status_code == 401
