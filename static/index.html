@@ -1,0 +1,1021 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise AI Customer Intelligence Platform</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            color: #263445;
+        }
+
+        header {
+            background: #173b5e;
+            color: white;
+            padding: 25px 35px;
+        }
+
+        header h1 {
+            margin: 0 0 8px;
+        }
+
+        header p {
+            margin: 0;
+            color: #d5e4f3;
+        }
+
+        nav {
+            background: #102d49;
+            padding: 14px 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #70c5ff;
+        }
+
+        main {
+            max-width: 1250px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            margin: 30px 0 15px;
+            color: #173b5e;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(20, 50, 80, 0.07);
+            min-width: 0;
+        }
+
+        .stat-card {
+            border-left: 5px solid #1769aa;
+        }
+
+        .stat-card h3 {
+            font-size: 14px;
+            color: #68798c;
+            margin-top: 0;
+        }
+
+        .stat-value {
+            font-size: 27px;
+            font-weight: bold;
+            color: #173b5e;
+            overflow-wrap: anywhere;
+        }
+
+        .stat-description {
+            color: #788899;
+            font-size: 12px;
+        }
+
+        h2 {
+            color: #173b5e;
+            margin-top: 0;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin: 9px 0 15px;
+            border: 1px solid #d2dbe5;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        button {
+            background: #1769aa;
+            color: white;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #104d80;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        pre {
+            background: #f0f3f7;
+            padding: 15px;
+            border-radius: 7px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            min-height: 35px;
+            font-size: 13px;
+        }
+
+        .muted {
+            color: #728197;
+            font-size: 13px;
+        }
+
+        .chart-container {
+            width: 100%;
+            min-height: 250px;
+            padding: 10px 0;
+        }
+
+        .chart-row {
+            margin-bottom: 20px;
+        }
+
+        .chart-label {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .chart-track {
+            height: 24px;
+            background: #e8edf3;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .chart-bar {
+            height: 100%;
+            background: #1769aa;
+            border-radius: 6px;
+            transition: width 0.5s ease;
+        }
+
+        .segment-bar {
+            display: flex;
+            height: 32px;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 7px;
+            margin: 15px 0 22px;
+            background: #e8edf3;
+        }
+
+        .segment-piece {
+            height: 100%;
+            transition: width 0.5s ease;
+        }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 15px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+        }
+
+        .legend-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+        }
+
+        .empty-chart {
+            color: #788899;
+            padding: 25px 5px;
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #778596;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 22px;
+            }
+
+            nav {
+                gap: 14px;
+            }
+
+            main {
+                padding: 0 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Enterprise AI Platform</h1>
+    <p>Customer Intelligence & Operations Dashboard</p>
+</header>
+
+<nav>
+    <a href="#overview">Overview</a>
+    <a href="#rag">Knowledge Assistant</a>
+    <a href="#customers">Customer Analytics</a>
+    <a href="#tickets">Support Tickets</a>
+    <a href="#documents">Document Analysis</a>
+    <a href="#agent">AI Operations</a>
+</nav>
+
+<main>
+
+    <!-- DASHBOARD OVERVIEW -->
+
+    <h2 class="section-title" id="overview">Dashboard Overview</h2>
+
+    <div class="grid">
+
+        <div class="card stat-card">
+            <h3>API Status</h3>
+            <div class="stat-value" id="apiStatus">Checking...</div>
+            <p class="stat-description">FastAPI application</p>
+        </div>
+
+        <div class="card stat-card">
+            <h3>Policy Documents</h3>
+            <div class="stat-value" id="documentCount">--</div>
+            <p class="stat-description">Documents loaded by the application</p>
+        </div>
+
+        <div class="card stat-card">
+            <h3>RAG Assistant</h3>
+            <div class="stat-value" id="ragStatus">Checking...</div>
+            <p class="stat-description">Retrieval and answer generation</p>
+        </div>
+
+        <div class="card stat-card">
+            <h3>Vector Database</h3>
+            <div class="stat-value" id="databaseStatus">Checking...</div>
+            <p class="stat-description">Qdrant connection</p>
+        </div>
+
+    </div>
+
+    <div class="card">
+        <h2>Platform Information</h2>
+
+        <p>
+            This platform combines machine learning, customer analytics,
+            natural language processing, and retrieval-augmented generation
+            to support enterprise operations.
+        </p>
+
+        <p id="healthMessage" class="muted">
+            Checking application health...
+        </p>
+
+        <button onclick="checkHealth()">Refresh Dashboard Status</button>
+    </div>
+
+
+    <!-- RAG KNOWLEDGE ASSISTANT -->
+
+    <h2 class="section-title" id="rag">AI Knowledge Assistant</h2>
+
+    <div class="card">
+        <h2>Company Policy Question Answering</h2>
+
+        <p class="muted">
+            Ask questions about company policies. Answers are generated
+            using retrieved company documents.
+        </p>
+
+        <input
+            id="question"
+            placeholder="Example: How many casual leaves do employees receive?"
+        >
+
+        <button onclick="askQuestion()">Ask AI Assistant</button>
+
+        <h3>AI Answer</h3>
+        <pre id="answer">Your answer will appear here.</pre>
+
+        <h3>Retrieved Sources</h3>
+        <pre id="sources">Sources will appear here.</pre>
+    </div>
+
+
+    <!-- CUSTOMER ANALYTICS -->
+
+    <h2 class="section-title" id="customers">Customer Analytics</h2>
+
+    <div class="grid">
+
+        <div class="card stat-card">
+            <h3>Total Customers</h3>
+            <div class="stat-value" id="totalCustomers">--</div>
+        </div>
+
+        <div class="card stat-card">
+            <h3>Total Annual Revenue</h3>
+            <div class="stat-value" id="totalRevenue">--</div>
+        </div>
+
+        <div class="card stat-card">
+            <h3>Average Monthly Spending</h3>
+            <div class="stat-value" id="averageSpend">--</div>
+        </div>
+
+        <div class="card stat-card">
+            <h3>Churned Customers</h3>
+            <div class="stat-value" id="churnedCustomers">--</div>
+        </div>
+
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <h2>Customer Segment Distribution</h2>
+
+            <div class="chart-container" id="segmentChart">
+                <div class="empty-chart">Loading customer segments...</div>
+            </div>
+
+        </div>
+
+        <div class="card">
+            <h2>Revenue by Customer Segment</h2>
+
+            <div class="chart-container" id="revenueChart">
+                <div class="empty-chart">Loading revenue data...</div>
+            </div>
+
+        </div>
+
+        <div class="card">
+            <h2>Average Spending by Segment</h2>
+
+            <div class="chart-container" id="spendingChart">
+                <div class="empty-chart">Loading spending data...</div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card">
+        <button onclick="loadCustomerAnalytics()">
+            Refresh Customer Analytics
+        </button>
+
+        <p id="analyticsMessage" class="muted">
+            Customer analytics will load automatically.
+        </p>
+    </div>
+
+
+    <!-- CUSTOMER PREDICTION -->
+
+    <div class="card">
+        <h2>Customer Churn and Revenue Prediction</h2>
+
+        <p class="muted">
+            Enter customer information to predict churn risk and annual revenue.
+        </p>
+
+        <div class="grid">
+
+            <div>
+                <label>Customer Age</label>
+                <input type="number" id="age" value="35" min="1">
+            </div>
+
+            <div>
+                <label>Tenure (Months)</label>
+                <input type="number" id="tenure" value="12" min="0">
+            </div>
+
+            <div>
+                <label>Monthly Spending</label>
+                <input type="number" id="spend" value="500" min="0">
+            </div>
+
+            <div>
+                <label>Support Tickets</label>
+                <input type="number" id="tickets" value="2" min="0">
+            </div>
+
+        </div>
+
+        <button onclick="predictCustomer()">Run Customer Predictions</button>
+
+        <h3>Prediction Results</h3>
+        <pre id="predictionResult">Prediction results will appear here.</pre>
+    </div>
+
+
+    <!-- SUPPORT TICKET INTELLIGENCE -->
+
+    <h2 class="section-title" id="tickets">Support Ticket Intelligence</h2>
+
+    <div class="card">
+        <h2>Ticket Classification</h2>
+
+        <p class="muted">
+            Identify ticket category, priority, sentiment and extracted entities.
+        </p>
+
+        <textarea
+            id="ticket"
+            placeholder="Example: My payment failed and I need an urgent refund."
+        ></textarea>
+
+        <button onclick="classifyTicket()">Classify Support Ticket</button>
+
+        <h3>Classification Results</h3>
+        <pre id="ticketResult">Results will appear here.</pre>
+    </div>
+
+
+    <!-- DOCUMENT ANALYSIS -->
+
+    <h2 class="section-title" id="documents">Document Intelligence</h2>
+
+    <div class="card">
+        <h2>Document Analyzer</h2>
+
+        <p class="muted">
+            Extract basic information and skills from document text.
+        </p>
+
+        <textarea
+            id="document"
+            placeholder="Paste resume or evaluation text here..."
+        ></textarea>
+
+        <button onclick="analyzeDocument()">Analyze Document</button>
+
+        <h3>Analysis Results</h3>
+        <pre id="documentResult">Results will appear here.</pre>
+    </div>
+
+
+    <!-- BUSINESS OPERATIONS AGENT -->
+
+    <h2 class="section-title" id="agent">AI Business Operations</h2>
+
+    <div class="card">
+        <h2>Business Operations Agent</h2>
+
+        <p class="muted">
+            Submit a proposed operation for human approval.
+            These are demonstration actions, not real email or CRM operations.
+        </p>
+
+        <label>Select Operation</label>
+
+        <select id="action">
+            <option value="draft_email">Draft Email</option>
+            <option value="send_email">Send Email (Mock)</option>
+            <option value="update_crm">Update CRM (Mock)</option>
+        </select>
+
+        <textarea
+            id="details"
+            placeholder="Describe the proposed operation..."
+        ></textarea>
+
+        <button onclick="runAgent()">Submit for Approval</button>
+
+        <h3>Agent Results</h3>
+        <pre id="agentResult">Results will appear here.</pre>
+    </div>
+
+</main>
+
+<footer>
+    Enterprise AI Customer Intelligence & Operations Platform
+    <br>
+    Module 5 - Dashboard Development
+</footer>
+
+
+<script>
+
+// APPLICATION API KEY
+// This must match the API_KEY value configured in app.py.
+
+const API_KEY = "change-this-key";
+
+
+// COMMON API FUNCTION
+
+async function apiCall(url, data) {
+
+    const response = await fetch(url, {
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/json",
+            "x-api-key": API_KEY
+        },
+
+        body: JSON.stringify(data)
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+        throw new Error(result.detail || "Request failed");
+    }
+
+    return result;
+}
+
+
+// DASHBOARD HEALTH
+
+async function checkHealth() {
+
+    try {
+
+        const response = await fetch("/health");
+
+        if (!response.ok) {
+            throw new Error("API is not responding");
+        }
+
+        const result = await response.json();
+
+        document.getElementById("apiStatus").textContent = "Online";
+        document.getElementById("apiStatus").style.color = "#168044";
+
+        document.getElementById("documentCount").textContent =
+            result.documents ?? "--";
+
+        document.getElementById("ragStatus").textContent =
+            result.rag_configured ? "Ready" : "Not configured";
+
+        document.getElementById("databaseStatus").textContent =
+            result.vector_database_connected ? "Connected" : "Unavailable";
+
+        document.getElementById("healthMessage").textContent =
+            "Application is running successfully.";
+
+    } catch (error) {
+
+        document.getElementById("apiStatus").textContent = "Offline";
+        document.getElementById("apiStatus").style.color = "#b3261e";
+
+        document.getElementById("healthMessage").textContent =
+            error.message;
+    }
+}
+
+
+// RAG KNOWLEDGE ASSISTANT
+
+async function askQuestion() {
+
+    const question = document.getElementById("question").value.trim();
+
+    const answer = document.getElementById("answer");
+    const sources = document.getElementById("sources");
+
+    if (!question) {
+        answer.textContent = "Please enter a question.";
+        return;
+    }
+
+    answer.textContent = "Searching documents and generating answer...";
+    sources.textContent = "Retrieving sources...";
+
+    try {
+
+        const result = await apiCall("/rag/ask", {
+            question: question,
+            top_k: 3
+        });
+
+        answer.textContent = result.answer;
+
+        sources.textContent = result.sources && result.sources.length
+            ? JSON.stringify(result.sources, null, 2)
+            : "No sources found.";
+
+    } catch (error) {
+
+        answer.textContent = error.message;
+        sources.textContent = "";
+    }
+}
+
+
+// CUSTOMER ANALYTICS - PURE JAVASCRIPT CHARTS
+
+const chartColors = [
+    "#1769aa",
+    "#20a477",
+    "#e6a23c",
+    "#8c6bd1",
+    "#e16b6b",
+    "#40a5b8"
+];
+
+function createSegmentChart(labels, values) {
+
+    const container = document.getElementById("segmentChart");
+
+    const total = values.reduce((sum, value) => sum + value, 0);
+
+    if (!labels.length || total === 0) {
+        container.innerHTML =
+            '<div class="empty-chart">No segment data available.</div>';
+        return;
+    }
+
+    let segmentsHTML = "";
+    let legendHTML = "";
+
+    labels.forEach((label, index) => {
+
+        const percentage = (values[index] / total) * 100;
+
+        segmentsHTML += `
+            <div
+                class="segment-piece"
+                style="
+                    width:${percentage}%;
+                    background:${chartColors[index % chartColors.length]};
+                "
+                title="${label}: ${values[index]} customers"
+            ></div>
+        `;
+
+        legendHTML += `
+            <div class="legend-item">
+                <span
+                    class="legend-color"
+                    style="background:${chartColors[index % chartColors.length]}"
+                ></span>
+                <span>${label}: ${values[index]} (${percentage.toFixed(1)}%)</span>
+            </div>
+        `;
+    });
+
+    container.innerHTML = `
+        <div style="font-size:14px;margin-bottom:8px">
+            <strong>${total} Total Customers</strong>
+        </div>
+
+        <div class="segment-bar">
+            ${segmentsHTML}
+        </div>
+
+        <div class="legend">
+            ${legendHTML}
+        </div>
+    `;
+}
+
+
+function createBarChart(containerId, labels, values, valuePrefix = "₹") {
+
+    const container = document.getElementById(containerId);
+
+    if (!labels.length || !values.length) {
+        container.innerHTML =
+            '<div class="empty-chart">No chart data available.</div>';
+        return;
+    }
+
+    const maxValue = Math.max(...values, 1);
+
+    let html = "";
+
+    labels.forEach((label, index) => {
+
+        const value = Number(values[index]);
+        const percentage = Math.max(0, (value / maxValue) * 100);
+
+        html += `
+            <div class="chart-row">
+
+                <div class="chart-label">
+                    <strong>${label}</strong>
+                    <span>
+                        ${valuePrefix}${value.toLocaleString("en-IN", {
+                            maximumFractionDigits: 2
+                        })}
+                    </span>
+                </div>
+
+                <div class="chart-track">
+                    <div
+                        class="chart-bar"
+                        style="width:${percentage}%"
+                    ></div>
+                </div>
+
+            </div>
+        `;
+    });
+
+    container.innerHTML = html;
+}
+
+
+async function loadCustomerAnalytics() {
+
+    const message = document.getElementById("analyticsMessage");
+
+    message.textContent = "Loading customer analytics...";
+
+    try {
+
+        const response = await fetch("/analytics/customers", {
+
+            headers: {
+                "x-api-key": API_KEY
+            }
+
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.detail || "Analytics request failed");
+        }
+
+        // KPI CARDS
+
+        document.getElementById("totalCustomers").textContent =
+            result.total_customers;
+
+        document.getElementById("totalRevenue").textContent =
+            Number(result.total_revenue).toLocaleString("en-IN", {
+                style: "currency",
+                currency: "INR",
+                maximumFractionDigits: 0
+            });
+
+        document.getElementById("averageSpend").textContent =
+            Number(result.average_monthly_spend).toLocaleString("en-IN", {
+                style: "currency",
+                currency: "INR",
+                maximumFractionDigits: 0
+            });
+
+        document.getElementById("churnedCustomers").textContent =
+            result.churned_customers;
+
+        // CUSTOMER SEGMENT DISTRIBUTION
+
+        createSegmentChart(
+            result.segments.labels,
+            result.segments.counts
+        );
+
+        // REVENUE BY SEGMENT
+
+        createBarChart(
+            "revenueChart",
+            result.revenue.labels,
+            result.revenue.values
+        );
+
+        // AVERAGE SPENDING BY SEGMENT
+
+        createBarChart(
+            "spendingChart",
+            result.spending.labels,
+            result.spending.values
+        );
+
+        message.textContent =
+            "Customer analytics loaded successfully.";
+
+    } catch (error) {
+
+        message.textContent =
+            "Analytics error: " + error.message;
+    }
+}
+
+
+// CUSTOMER CHURN AND REVENUE PREDICTION
+
+async function predictCustomer() {
+
+    const output = document.getElementById("predictionResult");
+
+    const features = {
+
+        age: Number(document.getElementById("age").value),
+
+        tenure_months: Number(document.getElementById("tenure").value),
+
+        monthly_spend: Number(document.getElementById("spend").value),
+
+        support_tickets: Number(document.getElementById("tickets").value)
+
+    };
+
+    if (
+        !Number.isFinite(features.age) ||
+        !Number.isFinite(features.tenure_months) ||
+        !Number.isFinite(features.monthly_spend) ||
+        !Number.isFinite(features.support_tickets) ||
+        features.age <= 0 ||
+        features.tenure_months < 0 ||
+        features.monthly_spend < 0 ||
+        features.support_tickets < 0
+    ) {
+
+        output.textContent = "Please enter valid customer details.";
+        return;
+    }
+
+    output.textContent = "Running customer predictions...";
+
+    try {
+
+        const churn = await apiCall("/predict/churn", features);
+
+        const revenue = await apiCall("/predict/revenue", features);
+
+        output.textContent = JSON.stringify({
+
+            churn_prediction: churn,
+
+            revenue_prediction: revenue
+
+        }, null, 2);
+
+    } catch (error) {
+
+        output.textContent = error.message;
+    }
+}
+
+
+// SUPPORT TICKET CLASSIFICATION
+
+async function classifyTicket() {
+
+    const output = document.getElementById("ticketResult");
+
+    const text = document.getElementById("ticket").value.trim();
+
+    if (!text) {
+        output.textContent = "Please enter a support ticket.";
+        return;
+    }
+
+    output.textContent = "Classifying ticket...";
+
+    try {
+
+        const result = await apiCall("/predict/ticket", {
+            text: text
+        });
+
+        output.textContent = JSON.stringify(result, null, 2);
+
+    } catch (error) {
+
+        output.textContent = error.message;
+    }
+}
+
+
+// DOCUMENT ANALYSIS
+
+async function analyzeDocument() {
+
+    const output = document.getElementById("documentResult");
+
+    const text = document.getElementById("document").value.trim();
+
+    if (!text) {
+        output.textContent = "Please enter document text.";
+        return;
+    }
+
+    output.textContent = "Analyzing document...";
+
+    try {
+
+        const result = await apiCall("/analyze/document", {
+            text: text
+        });
+
+        output.textContent = JSON.stringify(result, null, 2);
+
+    } catch (error) {
+
+        output.textContent = error.message;
+    }
+}
+
+
+// BUSINESS OPERATIONS AGENT
+
+async function runAgent() {
+
+    const output = document.getElementById("agentResult");
+
+    const action = document.getElementById("action").value;
+
+    const details = document.getElementById("details").value.trim();
+
+    if (!details) {
+        output.textContent = "Please describe the proposed operation.";
+        return;
+    }
+
+    output.textContent = "Submitting operation for approval...";
+
+    try {
+
+        const result = await apiCall("/agent/run", {
+            action: action,
+            details: details
+        });
+
+        output.textContent = JSON.stringify(result, null, 2);
+
+        const approved = confirm(
+            "Do you approve this proposed mock operation?"
+        );
+
+        const decision = await apiCall(
+            "/agent/approve/" + encodeURIComponent(result.action_id),
+            {
+                approved: approved
+            }
+        );
+
+        output.textContent = JSON.stringify(decision, null, 2);
+
+    } catch (error) {
+
+        output.textContent = error.message;
+    }
+}
+
+
+// INITIALIZE DASHBOARD
+
+window.addEventListener("DOMContentLoaded", () => {
+
+    checkHealth();
+
+    loadCustomerAnalytics();
+
+});
+
+</script>
+
+</body>
+</html>

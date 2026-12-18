@@ -1,0 +1,22 @@
+[
+    {
+        "source": "company_policy.txt",
+        "page": 1,
+        "text": "Company Leave Policy\n\nEmployees receive 12 casual leaves per year.\n\nEmployees receive 15 annual leaves per year.\n\nEmployees receive 10 sick leaves per year.\n\nOffice working hours are from 9:30 AM to 6:00 PM.\n\nEmployees can work remotely 2 days per week with manager approval."
+    },
+    {
+        "source": "expense_policy.txt",
+        "page": 1,
+        "text": "EXPENSE POLICY\n\n    Employees must submit business expenses within 15 days.\n    Receipts must be attached."
+    },
+    {
+        "source": "leave_policy.txt",
+        "page": 1,
+        "text": "LEAVE POLICY\n\n    Employees receive 12 casual leave days per year.\n    Annual leave must be requested through the manager."
+    },
+    {
+        "source": "remote_work.txt",
+        "page": 1,
+        "text": "REMOTE WORK POLICY\n\n    Employees may work remotely up to 2 days per week\n    with manager approval."
+    }
+]
