@@ -1,6 +1,13 @@
 ENTERPRISE CUSTOMER EDA REPORT
+==================================================
 
-Dataset Summary
+Total records: 100
+Total columns: 7
+
+COLUMN NAMES
+['customer_id', 'age', 'tenure_months', 'monthly_spend', 'support_tickets', 'churn', 'annual_revenue']
+
+STATISTICAL SUMMARY
        customer_id         age  tenure_months  monthly_spend  support_tickets       churn  annual_revenue
 count   100.000000  100.000000     100.000000      100.00000       100.000000  100.000000       100.00000
 mean     50.500000   36.550000     104.000000      544.50000         2.500000    0.250000      5380.00000
@@ -11,7 +18,26 @@ min       1.000000   20.000000       5.000000      110.00000         0.000000   
 75%      75.250000   45.000000     153.500000      761.25000         4.000000    0.250000      7600.00000
 max     100.000000   54.000000     203.000000      995.00000         5.000000    1.000000     10000.00000
 
-Churn Distribution
+MISSING VALUES
+customer_id        0
+age                0
+tenure_months      0
+monthly_spend      0
+support_tickets    0
+churn              0
+annual_revenue     0
+
+Duplicate records: 0
+
+CUSTOMER CHURN DISTRIBUTION
 churn
 0    75
 1    25
+
+NUMERICAL AGGREGATIONS
+        customer_id      age  tenure_months  monthly_spend  support_tickets  churn  annual_revenue
+mean           50.5    36.55          104.0          544.5              2.5   0.25          5380.0
+median         50.5    36.50          104.0          545.0              2.5   0.00          5200.0
+min             1.0    20.00            5.0          110.0              0.0   0.00          1200.0
+max           100.0    54.00          203.0          995.0              5.0   1.00         10000.0
+sum          5050.0  3655.00        10400.0        54450.0            250.0  25.00        538000.0
